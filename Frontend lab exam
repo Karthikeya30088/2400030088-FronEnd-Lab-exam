@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>React Form Validation</title>
+    <!-- React and Babel CDN -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 40px;
+        background-color: #f4f4f9;
+      }
+      .container {
+        max-width: 350px;
+        margin: auto;
+        background: #fff;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+      input {
+        width: 100%;
+        padding: 8px;
+        margin-top: 5px;
+        margin-bottom: 10px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+      }
+      button {
+        width: 100%;
+        padding: 10px;
+        background-color: #4caf50;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+      button:disabled {
+        background-color: #ccc;
+        cursor: not-allowed;
+      }
+      .error {
+        color: red;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+      const { useState } = React;
+
+      function FormValidation() {
+        const [email, setEmail] = useState("");
+        const [password, setPassword] = useState("");
+        const [emailError, setEmailError] = useState("");
+
+        const validateEmail = (value) => {
+          const emailPattern = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
+          if (!emailPattern.test(value)) {
+            setEmailError("Please enter a valid email address.");
+          } else {
+            setEmailError("");
+          }
+        };
+
+        const handleEmailChange = (e) => {
+          const value = e.target.value;
+          setEmail(value);
+          validateEmail(value);
+        };
+
+        const handleSubmit = (e) => {
+          e.preventDefault();
+          alert("Form submitted successfully!");
+        };
+
+        const isFormValid = email && password && !emailError;
+
+        return (
+          <div className="container">
+            <h2>React Form Validation</h2>
+            <form onSubmit={handleSubmit}>
+              <label>Email:</label>
+              <input
+                type="email"
+                value={email}
+                onChange={handleEmailChange}
+                placeholder="Enter your email"
+              />
+              {emailError && <p className="error">{emailError}</p>}
+
+              <label>Password:</label>
+              <input
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Enter your password"
+              />
+
+              <button type="submit" disabled={!isFormValid}>
+                Submit
+              </button>
+            </form>
+          </div>
+        );
+      }
+
+      const root = ReactDOM.createRoot(document.getElementById("root"));
+      root.render(<FormValidation />);
+    </script>
+  </body>
+</html>
